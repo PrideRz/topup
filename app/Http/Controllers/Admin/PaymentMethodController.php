@@ -21,16 +21,16 @@ class PaymentMethodController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name' => 'required|string',
             'display_name' => 'required|string',
+            'type' => 'required|string',
             'status' => 'required|string',
             'rekening' => 'nullable|string',
             'qris_file' => 'nullable|file|mimes:png,jpg,jpeg,pdf',
         ]);
-        $methodName = strtoupper($data['name']);
+        $methodType = strtoupper($data['type']);
 
         // Handle file QRIS
-        if ($methodName === 'QRIS' && $request->hasFile('qris_file')) {
+        if ($methodType === 'QRIS' && $request->hasFile('qris_file')) {
             $file = $request->file('qris_file');
             $filename = uniqid('qris_').'.'.$file->getClientOriginalExtension();
             $file->storeAs('public/qris', $filename);
@@ -39,7 +39,7 @@ class PaymentMethodController extends Controller
             $data['qris_file'] = null; // Pastikan null jika bukan QRIS
         }
         // Handle rekening hanya jika VA atau Bank Transfer
-        if ($methodName !== 'VIRTUAL ACCOUNT' && $methodName !== 'BANK TRANSFER') {
+        if ($methodType !== 'VIRTUAL ACCOUNT' && $methodType !== 'BANK TRANSFER') {
             $data['rekening'] = null; // Pastikan null jika bukan VA/Bank Transfer
         }
         PaymentMethod::create($data);
@@ -55,17 +55,17 @@ class PaymentMethodController extends Controller
     public function update(Request $request, $id)
     {
         $data = $request->validate([
-            'name' => 'required|string',
             'display_name' => 'required|string',
+            'type' => 'required|string',
             'status' => 'required|string',
             'rekening' => 'nullable|string',
             'qris_file' => 'nullable|file|mimes:png,jpg,jpeg,pdf',
         ]);
         $method = PaymentMethod::findOrFail($id);
-        $methodName = strtoupper($data['name']);
+        $methodType = strtoupper($data['type']);
 
         // Handle file QRIS
-        if ($methodName === 'QRIS') {
+        if ($methodType === 'QRIS') {
             if ($request->hasFile('qris_file')) {
             $file = $request->file('qris_file');
             $filename = uniqid('qris_').'.'.$file->getClientOriginalExtension();
@@ -79,7 +79,7 @@ class PaymentMethodController extends Controller
             $data['qris_file'] = null; // Hapus file jika metode diubah dari QRIS
         }
         // Handle rekening hanya jika VA atau Bank Transfer
-        if ($methodName !== 'VIRTUAL ACCOUNT' && $methodName !== 'BANK TRANSFER') {
+        if ($methodType !== 'VIRTUAL ACCOUNT' && $methodType !== 'BANK TRANSFER') {
             $data['rekening'] = null; // Hapus rekening jika metode diubah
         }
         $method->update($data);

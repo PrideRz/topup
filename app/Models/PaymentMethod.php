@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class PaymentMethod extends Model
 {
-    protected $fillable = ['name', 'status', 'badge', 'rekening', 'qris_file'];
+    protected $fillable = ['display_name', 'type', 'status', 'badge', 'rekening', 'qris_file'];
     public $timestamps = false;
 
     public function orders()

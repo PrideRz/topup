@@ -6,8 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Nominal extends Model
 {
-    protected $fillable = ['label', 'amount', 'price', 'badge'];
-    public $timestamps = false;
+    protected $fillable = [
+        'game_id', 'name', 'price', 'description'
+    ];
+    public $timestamps = true;
+
+    public function game()
+    {
+        return $this->belongsTo(Game::class);
+    }
 
     public function orders()
     {

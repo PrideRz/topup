@@ -4,11 +4,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TopupController;
 use App\Http\Controllers\Admin\NominalController;
 use App\Http\Controllers\Admin\PaymentMethodController;
+use App\Http\Controllers\Admin\BannerController;
+use App\Http\Controllers\Admin\GameController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\DashboardController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
 // Admin dashboard
 Route::get('/admin', function () {
@@ -21,13 +22,7 @@ Route::get('/topup/{id}', [TopupController::class, 'show'])->name('topup.show');
 
 // Admin routes
 Route::prefix('admin')->group(function () {
-    // Nominal CRUD
-    Route::get('nominals', [NominalController::class, 'index'])->name('admin.nominals.index');
-    Route::get('nominals/create', [NominalController::class, 'create'])->name('admin.nominals.create');
-    Route::post('nominals', [NominalController::class, 'store'])->name('admin.nominals.store');
-    Route::get('nominals/{id}/edit', [NominalController::class, 'edit'])->name('admin.nominals.edit');
-    Route::put('nominals/{id}', [NominalController::class, 'update'])->name('admin.nominals.update');
-    Route::delete('nominals/{id}', [NominalController::class, 'destroy'])->name('admin.nominals.destroy');
+    // Nominal CRUD hanya lewat manajemen tiap game
 
     // PaymentMethod CRUD
     Route::get('payment_methods', [PaymentMethodController::class, 'index'])->name('admin.payment_methods.index');
@@ -37,6 +32,35 @@ Route::prefix('admin')->group(function () {
     Route::put('payment_methods/{id}', [PaymentMethodController::class, 'update'])->name('admin.payment_methods.update');
     Route::delete('payment_methods/{id}', [PaymentMethodController::class, 'destroy'])->name('admin.payment_methods.destroy');
     Route::post('payment_methods/{id}/toggle', [PaymentMethodController::class, 'toggleStatus'])->name('admin.payment_methods.toggle');
+
+    // Banner Management
+    Route::get('banners', [BannerController::class, 'index'])->name('admin.banners.index');
+    Route::get('banners/create', [BannerController::class, 'create'])->name('admin.banners.create');
+    Route::post('banners', [BannerController::class, 'store'])->name('admin.banners.store');
+    Route::get('banners/{banner}/edit', [BannerController::class, 'edit'])->name('admin.banners.edit');
+    Route::put('banners/{banner}', [BannerController::class, 'update'])->name('admin.banners.update');
+    Route::post('banners/{banner}/toggle', [BannerController::class, 'toggleActive'])->name('admin.banners.toggle');
+    Route::delete('banners/{banner}', [BannerController::class, 'destroy'])->name('admin.banners.destroy');
+
+    // Game Management
+    Route::resource('games', GameController::class)->names([
+        'index' => 'admin.games.index',
+        'create' => 'admin.games.create',
+        'store' => 'admin.games.store',
+        'edit' => 'admin.games.edit',
+        'update' => 'admin.games.update',
+        'destroy' => 'admin.games.destroy',
+    ]);
+
+    // Nominal CRUD per game
+    Route::prefix('games/{game}')->group(function () {
+        Route::get('nominals', [GameController::class, 'manageNominals'])->name('admin.games.nominals');
+        Route::get('nominals/create', [GameController::class, 'addNominalForm'])->name('admin.nominals.create');
+        Route::post('nominals', [GameController::class, 'storeNominal'])->name('admin.nominals.store');
+        Route::get('nominals/{nominal}/edit', [GameController::class, 'editNominal'])->name('admin.nominals.edit');
+        Route::put('nominals/{nominal}', [GameController::class, 'updateNominal'])->name('admin.nominals.update');
+        Route::delete('nominals/{nominal}', [GameController::class, 'deleteNominal'])->name('admin.nominals.destroy');
+    });
 });
 
 Route::post('/transaction/create', [TransactionController::class, 'store'])->name('transaction.store');

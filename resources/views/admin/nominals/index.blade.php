@@ -25,7 +25,7 @@
                                 </tr>
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200">
-                                @foreach($nominals as $nominal)
+                                @foreach($game->nominals as $nominal)
                                 <tr class="hover:bg-gray-100">
                                     <td class="p-4 whitespace-nowrap text-base font-semibold text-gray-900">{{ $nominal->label }}</td>
                                     <td class="p-4 whitespace-nowrap text-base font-medium text-gray-900">{{ $nominal->amount }}</td>
@@ -73,7 +73,7 @@
                 </button>
             </div>
             <div class="p-6 space-y-6">
-                <form action="{{ route('admin.nominals.store') }}" method="POST">
+                <form action="{{ route('admin.nominals.create', $game->id) }}" method="POST">
                     @csrf
                     <div class="grid grid-cols-6 gap-6">
                         <div class="col-span-6 sm:col-span-3">
@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const price = this.dataset.price;
             const badge = this.dataset.badge;
 
-            let url = "{{ route('admin.nominals.update', ':id') }}";
+            let url = "{{ route('admin.nominals.create', $game->id) }}";
             url = url.replace(':id', id);
             
             editModalForm.setAttribute('action', url);
@@ -218,7 +218,7 @@ document.addEventListener('DOMContentLoaded', function () {
     deleteButtons.forEach(button => {
         button.addEventListener('click', function () {
             const id = this.dataset.id;
-            let url = "{{ route('admin.nominals.destroy', ':id') }}";
+            let url = "{{ route('admin.nominals.create', $game->id) }}";
             url = url.replace(':id', id);
             deleteModalForm.setAttribute('action', url);
         });

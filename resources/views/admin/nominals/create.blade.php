@@ -3,7 +3,7 @@
 <div class="p-4">
 <div class="max-w-lg mx-auto bg-white p-8 rounded shadow">
     <h2 class="text-2xl font-bold mb-6">Tambah Nominal</h2>
-    <form method="POST" action="{{ route('admin.nominals.store') }}">
+    <form method="POST" action="{{ route('admin.nominals.store', $game->id) }}">
         @csrf
         <div class="mb-4">
             <label class="block mb-1 font-semibold">Label</label>

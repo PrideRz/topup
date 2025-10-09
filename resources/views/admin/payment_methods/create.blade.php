@@ -7,7 +7,7 @@
         @csrf
         <div class="mb-4">
             <label class="block mb-1 font-semibold">Jenis Metode</label>
-            <select name="name" class="w-full border rounded px-3 py-2" required>
+            <select name="type" class="w-full border rounded px-3 py-2" required>
                 <option value="" selected disabled>Pilih Metode</option>
                 <option value="QRIS">QRIS</option>
                 <option value="Virtual Account">Virtual Account</option>
@@ -35,7 +35,7 @@
         </div>
         <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const nameSelect = document.querySelector('select[name="name"]');
+            const nameSelect = document.querySelector('select[name="type"]');
             const qrisDiv = document.getElementById('qris-upload');
             const vaDiv = document.getElementById('va-rekening');
 

@@ -9,10 +9,11 @@ return new class extends Migration {
     {
         Schema::create('nominals', function (Blueprint $table) {
             $table->id();
-            $table->string('label');
-            $table->unsignedBigInteger('amount');
+            $table->foreignId('game_id')->constrained('games')->onDelete('cascade');
+            $table->string('name');
             $table->unsignedBigInteger('price');
-            $table->string('badge')->nullable();
+            $table->text('description')->nullable();
+            $table->timestamps();
         });
     }
 

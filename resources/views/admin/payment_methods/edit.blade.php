@@ -5,19 +5,19 @@
     <h2 class="text-2xl font-bold mb-6">Edit Metode Pembayaran</h2>
     <form method="POST" action="{{ route('admin.payment_methods.update', $method->id) }}" enctype="multipart/form-data">
         @csrf
-        @method('PUT')
+        @method('POST')
         
         <div class="mb-4">
             <label class="block mb-1 font-semibold">Nama Pembayaran</label>
-            <input type="text" name="display_name" value="{{ $method->display_name ?? $method->name }}" class="w-full border rounded px-3 py-2" required placeholder="Contoh: QRIS, BCA Virtual Account, Transfer BCA">
+            <input type="text" name="name" value="{{ $method->name }}" class="w-full border rounded px-3 py-2" required placeholder="Contoh: QRIS, BCA Virtual Account, Transfer BCA">
         </div>
         <div class="mb-4">
             <label class="block mb-1 font-semibold">Jenis Metode</label>
-            <select name="name" class="w-full border rounded px-3 py-2" required>
+            <select name="type" class="w-full border rounded px-3 py-2" required>
                 <option value="" disabled>Pilih Metode</option>
-                <option value="QRIS" @if($method->name == 'QRIS') selected @endif>QRIS</option>
-                <option value="Virtual Account" @if($method->name == 'Virtual Account') selected @endif>Virtual Account</option>
-                <option value="Bank Transfer" @if($method->name == 'Bank Transfer') selected @endif>Bank Transfer</option>
+                <option value="QRIS" @if($method->type == 'QRIS') selected @endif>QRIS</option>
+                <option value="Virtual Account" @if($method->type == 'Virtual Account') selected @endif>Virtual Account</option>
+                <option value="Bank Transfer" @if($method->type == 'Bank Transfer') selected @endif>Bank Transfer</option>
             </select>
         </div>
         <div class="mb-4">

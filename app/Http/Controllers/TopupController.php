@@ -2,46 +2,39 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Banner;
 use App\Models\Nominal;
-use App\Models\PaymentMethod;
 use App\Models\Order;
-
+use App\Models\PaymentMethod;
+use Illuminate\Http\Request;
 
 class TopupController extends Controller
 {
+    /**
+     * Display the top-up page.
+     */
     public function index()
     {
         $nominals = Nominal::orderBy('amount')->get();
-        $methods = PaymentMethod::orderBy('id')->get();
+        $methods = PaymentMethod::where('status', 'active')->orderBy('display_name')->get();
+        $banner = Banner::where('is_active', true)->first();
 
-        return view('topup', compact('nominals', 'methods'));
+        return view('topup', compact('nominals', 'methods', 'banner'));
     }
 
+    /**
+     * Store a newly created resource in storage.
+     */
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'game_id' => 'required|string',
-            'nominal_id' => 'required|exists:nominals,id',
-            'payment_method_id' => 'required|exists:payment_methods,id',
-        ]);
-
-        $nominal = Nominal::findOrFail($data['nominal_id']);
-        $order = Order::create([
-            'game_id' => $data['game_id'],
-            'nominal_id' => $nominal->id,
-            'payment_method_id' => $data['payment_method_id'],
-            'amount' => $nominal->amount,
-            'price' => $nominal->price,
-            'status' => 'pending',
-        ]);
-
-        return redirect()->route('topup.show', $order->id);
+        // Logic for storing top-up will be added here later.
     }
 
-    public function show($id)
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
     {
-        $order = Order::with(['nominal', 'paymentMethod'])->findOrFail($id);
-        return view('topup_show', compact('order'));
+        // Logic for showing a specific top-up/transaction will be added here later.
     }
 }

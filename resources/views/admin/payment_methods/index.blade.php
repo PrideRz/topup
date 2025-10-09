@@ -17,7 +17,8 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-100">
                                 <tr>
-                                    <th scope="col" class="p-4 text-left text-xs font-medium text-gray-500 uppercase">Nama</th>
+                                    <th scope="col" class="p-4 text-left text-xs font-medium text-gray-500 uppercase">Nama Tampilan</th>
+                                    <th scope="col" class="p-4 text-left text-xs font-medium text-gray-500 uppercase">Tipe</th>
                                     <th scope="col" class="p-4 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
                                     <th scope="col" class="p-4 text-left text-xs font-medium text-gray-500 uppercase">Detail</th>
                                     <th scope="col" class="p-4 text-left text-xs font-medium text-gray-500 uppercase">Aksi</th>
@@ -26,7 +27,8 @@
                             <tbody class="bg-white divide-y divide-gray-200">
                                 @foreach($methods as $method)
                                 <tr class="hover:bg-gray-100">
-                                    <td class="p-4 whitespace-nowrap text-base font-semibold text-gray-900">{{ $method->display_name ?? $method->name }}</td>
+                                    <td class="p-4 whitespace-nowrap text-base font-semibold text-gray-900">{{ $method->display_name }}</td>
+                                    <td class="p-4 whitespace-nowrap text-base font-medium text-gray-900">{{ $method->type ?? '-' }}</td>
                                     <td class="p-4 whitespace-nowrap text-base font-medium text-gray-900">
                                         @if($method->status == 'active')
                                             <span class="bg-green-100 text-green-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-md">Aktif</span>
@@ -35,10 +37,10 @@
                                         @endif
                                     </td>
                                     <td class="p-4 whitespace-nowrap text-base font-medium text-gray-900">
-                                        @if(in_array($method->name, ['Virtual Account', 'Bank Transfer']) && $method->rekening)
+                                        @if(in_array($method->type, ['Virtual Account', 'Bank Transfer']) && $method->rekening)
                                             No. Rek: {{ $method->rekening }}
-                                        @elseif($method->name == 'QRIS' && $method->qris_file)
-                                            <a href="{{ asset('storage/qris/'.$method->qris_file) }}" target="_blank" class="text-blue-600 underline">Lihat QRIS</a>
+                                        @elseif($method->type == 'QRIS' && $method->qris_file)
+                                            <a href="{{ Illuminate\Support\Facades\Storage::url('qris/'.$method->qris_file) }}" target="_blank" class="text-blue-600 underline">Lihat QRIS</a>
                                         @else
                                             -
                                         @endif
@@ -46,11 +48,11 @@
                                     <td class="p-4 whitespace-nowrap space-x-2">
                                         <button type="button" data-modal-toggle="edit-method-modal"
                                             data-id="{{ $method->id }}"
-                                            data-name="{{ $method->name }}"
                                             data-display_name="{{ $method->display_name }}"
+                                            data-type="{{ $method->type }}"
                                             data-status="{{ $method->status }}"
                                             data-rekening="{{ $method->rekening ?? '' }}"
-                                            data-qris_file_url="{{ $method->qris_file ? asset('storage/qris/'.$method->qris_file) : '' }}"
+                                            data-qris_file_url="{{ $method->qris_file ? Illuminate\Support\Facades\Storage::url('qris/'.$method->qris_file) : '' }}"
                                             data-qris_filename="{{ $method->qris_file ?? '' }}"
                                             class="edit-button text-white bg-cyan-600 hover:bg-cyan-700 focus:ring-4 focus:ring-cyan-200 font-medium rounded-lg text-sm inline-flex items-center px-3 py-2 text-center">
                                             <svg class="mr-2 h-5 w-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z"></path><path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd"></path></svg>
@@ -95,18 +97,18 @@
                 <form action="{{ route('admin.payment_methods.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="grid grid-cols-6 gap-6">
-                        <div class="col-span-6 sm:col-span-3">
-                            <label class="block mb-1 font-semibold">Jenis Metode</label>
-                            <select name="name" class="add-method-type shadow-sm bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-cyan-600 focus:border-cyan-600 block w-full p-2.5" required>
-                                <option value="" selected disabled>Pilih Metode</option>
-                                <option value="QRIS">QRIS</option>
-                                <option value="Virtual Account">Virtual Account</option>
-                                <option value="Bank Transfer">Bank Transfer</option>
-                            </select>
-                        </div>
+
                         <div class="col-span-6 sm:col-span-3">
                             <label class="block mb-1 font-semibold">Nama Tampilan</label>
                             <input type="text" name="display_name" class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-cyan-600 focus:border-cyan-600 block w-full p-2.5" required placeholder="Contoh: QRIS, BCA VA">
+                        </div>
+                        <div class="col-span-6 sm:col-span-3">
+                            <label class="block mb-1 font-semibold">Tipe</label>
+                            <select name="type" class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-cyan-600 focus:border-cyan-600 block w-full p-2.5" required>
+                                <option value="" selected disabled>Pilih Tipe</option>
+                                <option value="QRIS">QRIS</option>
+                                <option value="Virtual Account">Virtual Account</option>
+                            </select>
                         </div>
                         <div class="col-span-6 sm:col-span-3">
                             <label class="block mb-1 font-semibold">Status</label>
@@ -148,17 +150,17 @@
                     @csrf
                     @method('PUT')
                     <div class="grid grid-cols-6 gap-6">
-                        <div class="col-span-6 sm:col-span-3">
-                            <label class="block mb-1 font-semibold">Jenis Metode</label>
-                            <select name="name" id="edit-name" class="edit-method-type shadow-sm bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-cyan-600 focus:border-cyan-600 block w-full p-2.5" required>
-                                <option value="QRIS">QRIS</option>
-                                <option value="Virtual Account">Virtual Account</option>
-                                <option value="Bank Transfer">Bank Transfer</option>
-                            </select>
-                        </div>
+
                         <div class="col-span-6 sm:col-span-3">
                             <label class="block mb-1 font-semibold">Nama Tampilan</label>
                             <input type="text" name="display_name" id="edit-display_name" class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-cyan-600 focus:border-cyan-600 block w-full p-2.5" required>
+                        </div>
+                        <div class="col-span-6 sm:col-span-3">
+                            <label class="block mb-1 font-semibold">Tipe</label>
+                            <select name="type" id="edit-type" class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-cyan-600 focus:border-cyan-600 block w-full p-2.5" required>
+                                <option value="QRIS">QRIS</option>
+                                <option value="Virtual Account">Virtual Account</option>
+                            </select>
                         </div>
                         <div class="col-span-6 sm:col-span-3">
                             <label class="block mb-1 font-semibold">Status</label>
@@ -217,27 +219,30 @@
 document.addEventListener('DOMContentLoaded', function () {
     // --- Logic for conditional fields in modals ---
     function setupConditionalFields(modalType) {
-        const nameSelect = document.querySelector(`.${modalType}-method-type`);
+        const typeSelect = document.querySelector(`#${modalType}-method-modal select[name="type"]`);
         const qrisDiv = document.querySelector(`.${modalType}-qris-upload`);
         const vaDiv = document.querySelector(`.${modalType}-va-rekening`);
 
         function toggleFields() {
-            if (!nameSelect.value) return;
-            const selectedValue = nameSelect.value.toUpperCase();
+            if (!typeSelect.value) return;
+            const selectedValue = typeSelect.value.toUpperCase();
             qrisDiv.style.display = selectedValue === 'QRIS' ? 'block' : 'none';
             vaDiv.style.display = (selectedValue === 'VIRTUAL ACCOUNT' || selectedValue === 'BANK TRANSFER') ? 'block' : 'none';
         }
 
-        nameSelect.addEventListener('change', toggleFields);
-        // Also run on modal open for edit
+        typeSelect.addEventListener('change', toggleFields);
+        
+        // Special handling to trigger toggle on edit modal open
         if (modalType === 'edit') {
-            new MutationObserver((mutations) => {
-                mutations.forEach((mutation) => {
-                    if (mutation.attributeName === 'class' && !nameSelect.closest('.hidden')) {
+            const editModal = document.getElementById('edit-method-modal');
+            const observer = new MutationObserver((mutations) => {
+                for (const mutation of mutations) {
+                    if (mutation.attributeName === 'class' && !editModal.classList.contains('hidden')) {
                         toggleFields();
                     }
-                });
-            }).observe(nameSelect.closest('.h-modal'), { attributes: true });
+                }
+            });
+            observer.observe(editModal, { attributes: true });
         }
     }
 
@@ -247,8 +252,8 @@ document.addEventListener('DOMContentLoaded', function () {
     // --- Edit Modal ---
     const editButtons = document.querySelectorAll('.edit-button');
     const editModalForm = document.getElementById('edit-method-form');
-    const editName = document.getElementById('edit-name');
     const editDisplayName = document.getElementById('edit-display_name');
+    const editType = document.getElementById('edit-type');
     const editStatus = document.getElementById('edit-status');
     const editRekening = document.getElementById('edit-rekening');
     const editQrisCurrent = document.getElementById('edit-qris-current');
@@ -260,8 +265,9 @@ document.addEventListener('DOMContentLoaded', function () {
             url = url.replace(':id', id);
             
             editModalForm.setAttribute('action', url);
-            editName.value = this.dataset.name;
+            
             editDisplayName.value = this.dataset.display_name;
+            editType.value = this.dataset.type;
             editStatus.value = this.dataset.status;
             editRekening.value = this.dataset.rekening;
 
