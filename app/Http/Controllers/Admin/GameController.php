@@ -90,8 +90,8 @@ class GameController extends Controller
             'price' => 'required|integer|min:0',
             'description' => 'nullable|string',
         ]);
-        $game->nominals()->create($data);
-        return redirect()->route('admin.games.edit', $game)->with('success', 'Nominal berhasil ditambahkan.');
+    $game->nominals()->create($data);
+    return redirect()->route('admin.games.nominals', $game)->with('success', 'Nominal berhasil ditambahkan.');
     }
 
     public function editNominal(Game $game, $nominalId)
@@ -108,15 +108,15 @@ class GameController extends Controller
             'price' => 'required|integer|min:0',
             'description' => 'nullable|string',
         ]);
-        $nominal->update($data);
-        return redirect()->route('admin.games.edit', $game)->with('success', 'Nominal berhasil diperbarui.');
+    $nominal->update($data);
+    return redirect()->route('admin.games.nominals', $game)->with('success', 'Nominal berhasil diperbarui.');
     }
 
     public function deleteNominal(Game $game, $nominalId)
     {
         $nominal = $game->nominals()->findOrFail($nominalId);
-        $nominal->delete();
-        return redirect()->route('admin.games.edit', $game)->with('success', 'Nominal berhasil dihapus.');
+    $nominal->delete();
+    return redirect()->route('admin.games.nominals', $game)->with('success', 'Nominal berhasil dihapus.');
     }
 
     /**

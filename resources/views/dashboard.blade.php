@@ -60,7 +60,7 @@
         <h2 class="text-2xl font-bold text-white mb-6">Pilihan Game</h2>
         <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-4">
             @foreach($games as $game)
-            <a href="{{ route('topup.index') }}" class="bg-gray-800 rounded-xl shadow-lg group overflow-hidden transition-all duration-300 hover:shadow-blue-500/50 hover:scale-105">
+            <a href="{{ route('topup.index', ['game' => $game->id]) }}" class="bg-gray-800 rounded-xl shadow-lg group overflow-hidden transition-all duration-300 hover:shadow-blue-500/50 hover:scale-105">
                 <div class="aspect-w-3 aspect-h-4">
                     <img src="{{ $game->image }}" alt="{{ $game->name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
                 </div>

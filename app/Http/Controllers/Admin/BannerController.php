@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Banner;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 
 class BannerController extends Controller
 {
@@ -31,11 +32,17 @@ class BannerController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+    $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'link' => 'nullable|url',
         ]);
+        if ($validator->fails()) {
+            return back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('modal', 'add-banner');
+        }
 
         $imagePath = $request->file('image')->store('banners', 'public');
 

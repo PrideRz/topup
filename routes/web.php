@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TopupController;
-use App\Http\Controllers\Admin\NominalController;
 use App\Http\Controllers\Admin\PaymentMethodController;
 use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\GameController;
@@ -12,13 +11,14 @@ use App\Http\Controllers\DashboardController;
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
 // Admin dashboard
-Route::get('/admin', function () {
-    return view('admin.dashboard');
-})->name('admin.dashboard');
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+Route::get('/admin', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
 
 Route::get('/topup', [TopupController::class, 'index'])->name('topup.index');
 Route::post('/topup', [TopupController::class, 'store'])->name('topup.store');
-Route::get('/topup/{id}', [TopupController::class, 'show'])->name('topup.show');
+Route::post('/topup/order/{game}', [TopupController::class, 'order'])->name('topup.order');
+Route::post('/topup/checkout/{game}/{nominal}', [TopupController::class, 'checkout'])->name('topup.checkout');
+// Route::get('/topup/{id}', [TopupController::class, 'show'])->name('topup.show');
 
 // Admin routes
 Route::prefix('admin')->group(function () {

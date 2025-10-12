@@ -24,6 +24,7 @@
 <link rel="manifest" href="https://themewagon.github.io/windster/site.webmanifest">
 <link rel="mask-icon" href="https://themewagon.github.io/windster/safari-pinned-tab.svg" color="#5bbad5">
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-141734189-6"></script>
+<script src="https://unpkg.com/flowbite@1.6.5/dist/flowbite.min.js"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -59,5 +60,7 @@
 
       <script async defer src="https://buttons.github.io/buttons.js"></script>
       <script src="https://themewagon.github.io/windster/app.bundle.js"></script>
+      <script src="https://unpkg.com/flowbite@1.6.5/dist/flowbite.min.js"></script>
+      @stack('scripts')
   </body>
 </html>
